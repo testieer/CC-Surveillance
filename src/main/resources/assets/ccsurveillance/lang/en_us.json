@@ -1,4 +1,6 @@
 {
   "block.ccsurveillance.camera": "Surveillance Camera",
-  "block.ccsurveillance.receiver": "Surveillance Receiver"
+  "block.ccsurveillance.monitor": "Surveillance Monitor",
+  "item.ccsurveillance.camera": "Surveillance Camera",
+  "item.ccsurveillance.monitor": "Surveillance Monitor"
 }
