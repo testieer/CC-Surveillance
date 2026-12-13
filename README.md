@@ -1,6 +1,6 @@
 # CC-Surveliance
 
-Watch rockets without having to go to space just to connect a camera to 500 different monitors. (Smart, right?)
+Watch missiles without having to go to the missile and connect the camera, go back and connect it to a monitor, missile explodes, and repeat that again, and again. 
 
 CC-Surveliance is a Minecraft 1.21.1 NeoForge mod for wireless in-world cameras, standalone video receivers, and optional CC:Tweaked integration.
 
