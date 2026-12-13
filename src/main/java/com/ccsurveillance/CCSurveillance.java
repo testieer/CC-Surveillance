@@ -11,5 +11,6 @@ public final class CCSurveillance {
     public CCSurveillance(IEventBus modBus, ModContainer modContainer) {
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.ITEMS.register(modBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modBus);
     }
 }
