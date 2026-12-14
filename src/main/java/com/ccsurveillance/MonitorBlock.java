@@ -2,9 +2,7 @@ package com.ccsurveillance;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -33,12 +31,6 @@ public final class MonitorBlock extends BaseEntityBlock {
    ClientScreens.openMonitor(pos,monitor.getLinkedCameraCode(),monitor.isCameraOnline());
   return InteractionResult.sidedSuccess(level.isClientSide);
  }
- @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,net.minecraft.world.item.ItemStack stack){
-  super.setPlacedBy(level,pos,state,placer,stack);
-  if(!level.isClientSide&&!MonitorLayout.isValidAfterPlacement(level,pos)){
-   level.destroyBlock(pos,false);
-   if(placer instanceof Player player)player.displayClientMessage(Component.literal("Invalid monitor layout. Use a filled rectangle up to 10x10; sides may differ by at most 4 blocks."),true);
-  }
- }
+ // Placement is intentionally never rejected. Invalid wall shapes remain as individual monitors.
  @Override public RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
 }
