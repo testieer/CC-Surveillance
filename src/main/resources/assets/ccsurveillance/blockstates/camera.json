@@ -1,1 +1,8 @@
-{"variants":{"":{"model":"ccsurveillance:block/camera"}}}
+{
+  "variants": {
+    "facing=north": { "model": "ccsurveillance:block/camera" },
+    "facing=east":  { "model": "ccsurveillance:block/camera", "y": 90 },
+    "facing=south": { "model": "ccsurveillance:block/camera", "y": 180 },
+    "facing=west":  { "model": "ccsurveillance:block/camera", "y": 270 }
+  }
+}

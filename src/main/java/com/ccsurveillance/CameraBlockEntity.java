@@ -41,9 +41,9 @@ public final class CameraBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** Aim offsets are relative to the block's placement facing; both axes are limited to +/-90 degrees. */
     public void setAim(float newYaw, float newPitch) {
-        yaw = newYaw % 360.0F;
-        if (yaw < 0) yaw += 360.0F;
+        yaw = Math.max(-90.0F, Math.min(90.0F, newYaw));
         pitch = Math.max(-90.0F, Math.min(90.0F, newPitch));
         setChanged();
         sync();
