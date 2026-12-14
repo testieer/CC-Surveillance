@@ -34,5 +34,13 @@ public final class MonitorBlock extends BaseEntityBlock {
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
+    @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && !MonitorLayout.isValidAfterPlacement(level, pos)) {
+            level.destroyBlock(pos, false);
+            if (placer instanceof Player player) player.displayClientMessage(Component.literal(
+                    "Invalid monitor layout. Use a filled rectangle up to 10x10; sides may differ by at most 4 blocks."), true);
+        }
+    }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 }
