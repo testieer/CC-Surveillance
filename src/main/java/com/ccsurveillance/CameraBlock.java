@@ -33,7 +33,7 @@ public final class CameraBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) { return createTickerHelper(type, ModBlockEntities.CAMERA.get(), CameraBlockEntity::serverTick); }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide && level.getBlockEntity(pos) instanceof CameraBlockEntity camera) {
-            ClientScreens.openCamera(pos, camera.getCameraId(), camera.isBroadcasting());
+            ClientScreens.openCamera(pos, camera.getCameraId(), camera.isBroadcasting(), camera.getYaw(), camera.getPitch(), camera.getZoom());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
