@@ -20,7 +20,7 @@ public final class ModBlocks {
             () -> new BlockItem(CAMERA.get(), new Item.Properties()));
 
     public static final DeferredBlock<MonitorBlock> MONITOR = BLOCKS.register("monitor",
-            () -> new MonitorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F)));
+            () -> new MonitorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F).noOcclusion()));
     public static final DeferredItem<BlockItem> MONITOR_ITEM = ITEMS.register("monitor",
             () -> new BlockItem(MONITOR.get(), new Item.Properties()));
 }

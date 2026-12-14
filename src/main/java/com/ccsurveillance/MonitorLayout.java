@@ -1,54 +1,38 @@
 package com.ccsurveillance;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
-
-/** Validates a filled rectangular monitor wall on the north-facing display plane (X/Y). */
 public final class MonitorLayout {
-    private static final int MAX_SIDE = 10;
-    private MonitorLayout() {}
-
-    public static boolean isValidAfterPlacement(Level level, BlockPos placed) {
-        Set<BlockPos> connected = new HashSet<>();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        queue.add(placed);
-        connected.add(placed);
-        while (!queue.isEmpty()) {
-            BlockPos current = queue.removeFirst();
-            for (Direction direction : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.UP, Direction.DOWN}) {
-                BlockPos next = current.relative(direction);
-                if (!connected.contains(next) && isMonitor(level.getBlockState(next))) {
-                    connected.add(next);
-                    if (connected.size() > MAX_SIDE * MAX_SIDE) return false;
-                    queue.addLast(next);
-                }
-            }
-        }
-
-        int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
-        int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
-        int minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
-        int maxZSeen = Integer.MIN_VALUE, minZSeen = Integer.MAX_VALUE;
-        for (BlockPos p : connected) {
-            minX = Math.min(minX, p.getX()); maxX = Math.max(maxX, p.getX());
-            minY = Math.min(minY, p.getY()); maxY = Math.max(maxY, p.getY());
-            minZ = Math.min(minZ, p.getZ()); maxZSeen = Math.max(maxZSeen, p.getZ());
-        }
-        // A monitor wall is a single flat plane. The model's screen faces north.
-        if (maxZSeen != minZ) return false;
-        int width = maxX - minX + 1, height = maxY - minY + 1;
-        if (width > MAX_SIDE || height > MAX_SIDE || Math.abs(width - height) > 4) return false;
-        if (connected.size() != width * height) return false;
-        for (int x=minX; x<=maxX; x++) for (int y=minY; y<=maxY; y++)
-            if (!isMonitor(level.getBlockState(new BlockPos(x,y,minZ)))) return false;
-        return true;
+ private static final int MAX_SIDE=10;
+ private MonitorLayout(){}
+ public static boolean isValidAfterPlacement(Level level,BlockPos placed){
+  BlockState origin=level.getBlockState(placed);
+  if(!(origin.getBlock() instanceof MonitorBlock))return false;
+  Direction facing=origin.getValue(MonitorBlock.FACING);
+  Direction across=(facing.getAxis()==Direction.Axis.Z)?Direction.EAST:Direction.SOUTH;
+  Set<BlockPos> found=new HashSet<>();ArrayDeque<BlockPos> queue=new ArrayDeque<>();found.add(placed);queue.add(placed);
+  while(!queue.isEmpty()){
+   BlockPos p=queue.removeFirst();
+   for(Direction dir:new Direction[]{across,across.getOpposite(),Direction.UP,Direction.DOWN}){
+    BlockPos n=p.relative(dir);BlockState s=level.getBlockState(n);
+    if(s.getBlock() instanceof MonitorBlock&&s.getValue(MonitorBlock.FACING)==facing&&!found.contains(n)){
+     found.add(n);if(found.size()>100)return false;queue.addLast(n);
     }
-
-    private static boolean isMonitor(BlockState state) { return state.is(ModBlocks.MONITOR.get()); }
+   }
+  }
+  int minAcross=Integer.MAX_VALUE,maxAcross=Integer.MIN_VALUE,minY=Integer.MAX_VALUE,maxY=Integer.MIN_VALUE;
+  for(BlockPos p:found){int a=(across.getAxis()==Direction.Axis.X)?p.getX():p.getZ();minAcross=Math.min(minAcross,a);maxAcross=Math.max(maxAcross,a);minY=Math.min(minY,p.getY());maxY=Math.max(maxY,p.getY());}
+  int w=maxAcross-minAcross+1,h=maxY-minY+1;
+  if(w>MAX_SIDE||h>MAX_SIDE||Math.abs(w-h)>4||found.size()!=w*h)return false;
+  for(int a=minAcross;a<=maxAcross;a++)for(int y=minY;y<=maxY;y++){
+   BlockPos p=(across.getAxis()==Direction.Axis.X)?new BlockPos(a,y,placed.getZ()):new BlockPos(placed.getX(),y,a);
+   BlockState s=level.getBlockState(p);
+   if(!(s.getBlock() instanceof MonitorBlock)||s.getValue(MonitorBlock.FACING)!=facing)return false;
+  }
+  return true;
+ }
 }

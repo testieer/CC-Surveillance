@@ -1,1 +1,20 @@
-{"variants":{"":{"model":"ccsurveillance:block/receiver"}}}
+{
+  "variants": {
+    "facing=north": {
+      "model": "ccsurveillance:block/receiver",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "ccsurveillance:block/receiver",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ccsurveillance:block/receiver",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ccsurveillance:block/receiver",
+      "y": 270
+    }
+  }
+}
