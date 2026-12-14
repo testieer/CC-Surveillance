@@ -13,8 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.DistExecutor;
 
 public final class MonitorBlock extends BaseEntityBlock {
     public static final MapCodec<MonitorBlock> CODEC = simpleCodec(MonitorBlock::new);
@@ -26,8 +24,7 @@ public final class MonitorBlock extends BaseEntityBlock {
     }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide && level.getBlockEntity(pos) instanceof ReceiverBlockEntity monitor) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.openMonitor(pos,
-                    monitor.getLinkedCameraCode(), monitor.getZoom(), monitor.isCameraOnline()));
+            ClientScreens.openMonitor(pos, monitor.getLinkedCameraCode(), monitor.getZoom(), monitor.isCameraOnline());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

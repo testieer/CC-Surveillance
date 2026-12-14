@@ -19,8 +19,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.DistExecutor;
 
 public final class CameraBlock extends BaseEntityBlock {
     public static final MapCodec<CameraBlock> CODEC = simpleCodec(CameraBlock::new);
@@ -35,7 +33,7 @@ public final class CameraBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) { return createTickerHelper(type, ModBlockEntities.CAMERA.get(), CameraBlockEntity::serverTick); }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide && level.getBlockEntity(pos) instanceof CameraBlockEntity camera) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.openCamera(pos, camera.getCameraId(), camera.isBroadcasting()));
+            ClientScreens.openCamera(pos, camera.getCameraId(), camera.isBroadcasting());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
