@@ -12,7 +12,7 @@ public final class MonitorScreen extends Screen {
   idField=new EditBox(font,l+20,t+66,246,20,Component.literal("Camera ID"));idField.setMaxLength(32);idField.setValue(initialId.equals("NOT SET")?"":initialId);idField.setHint(Component.literal("Enter camera ID"));addRenderableWidget(idField);
   addRenderableWidget(Button.builder(Component.literal("Link camera"),b->SurveillanceNetwork.send(new SurveillanceActionPayload(pos,2,idField.getValue(),0))).bounds(l+20,t+94,246,20).build());
   addRenderableWidget(Button.builder(Component.literal("Alignment mode"),b->minecraft.setScreen(new AlignmentScreen(pos,0,0,1))).bounds(l+20,t+122,246,20).build());
-  addRenderableWidget(Button.builder(Component.literal("Done"),b->onClose()).bounds(l+20,t+150,246,20).build());
+  addRenderableWidget(Button.builder(Component.literal("Rotate monitor wall"),b->SurveillanceNetwork.send(new SurveillanceActionPayload(pos,8,"",0))).bounds(l+20,t+150,246,20).build());
  }
  @Override public void render(GuiGraphics g,int mx,int my,float pt){g.fill(0,0,width,height,0xFF10151D);int l=(width-286)/2,t=(height-184)/2;g.fill(l,t,l+286,t+184,0xFF202A37);g.fill(l,t,l+286,t+2,0xFF65B8E8);g.drawCenteredString(font,title,width/2,t+14,0xFFFFFFFF);g.drawCenteredString(font,online?"CAMERA ONLINE":"NO SIGNAL",width/2,t+39,online?0xFF65E68B:0xFFFF7777);g.drawString(font,"Camera ID",l+20,t+53,0xFFD4DCE8);super.render(g,mx,my,pt);}
  @Override public boolean isPauseScreen(){return false;}

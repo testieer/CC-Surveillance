@@ -9,6 +9,13 @@ import java.util.Set;
 public final class MonitorLayout {
  private static final int MAX_SIDE=10;
  private MonitorLayout(){}
+ public static void rotateWall(Level level,BlockPos origin){
+  BlockState start=level.getBlockState(origin);if(!(start.getBlock() instanceof MonitorBlock))return;
+  Direction facing=start.getValue(MonitorBlock.FACING),across=(facing.getAxis()==Direction.Axis.Z)?Direction.EAST:Direction.SOUTH;
+  Set<BlockPos> found=new HashSet<>();ArrayDeque<BlockPos> queue=new ArrayDeque<>();found.add(origin);queue.add(origin);
+  while(!queue.isEmpty()){BlockPos p=queue.removeFirst();for(Direction d:new Direction[]{across,across.getOpposite(),Direction.UP,Direction.DOWN}){BlockPos n=p.relative(d);BlockState s=level.getBlockState(n);if(s.getBlock() instanceof MonitorBlock&&s.getValue(MonitorBlock.FACING)==facing&&found.add(n))queue.addLast(n);}}
+  Direction next=facing.getClockWise();for(BlockPos p:found){BlockState s=level.getBlockState(p);level.setBlock(p,s.setValue(MonitorBlock.FACING,next),3);}
+ }
  public static boolean isValidAfterPlacement(Level level,BlockPos placed){
   BlockState origin=level.getBlockState(placed);
   if(!(origin.getBlock() instanceof MonitorBlock))return false;

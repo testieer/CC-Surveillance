@@ -12,6 +12,7 @@ public final class SurveillanceNetwork {
    case 0->{if(be instanceof CameraBlockEntity c)c.setCameraId(p.text());}
    case 1->{if(be instanceof CameraBlockEntity c)c.toggleBroadcasting();}
    case 2->{if(be instanceof ReceiverBlockEntity m)m.setCameraId(p.text());}
+   case 8->{if(be instanceof ReceiverBlockEntity&&level instanceof ServerLevel server)MonitorLayout.rotateWall(server,p.pos());}
    case 6,7->{if(be instanceof ReceiverBlockEntity m&&level instanceof ServerLevel server){CameraBlockEntity c=CameraNetwork.find(server,m.getCameraId());if(c!=null){if(p.action()==6){float pitch;try{pitch=Float.parseFloat(p.text());}catch(NumberFormatException ex){return;}c.setAim(p.value(),pitch);}else c.setZoom(p.value());}}}
    default->{}
   }
