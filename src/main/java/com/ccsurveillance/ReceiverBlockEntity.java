@@ -26,6 +26,8 @@ public final class ReceiverBlockEntity extends BlockEntity {
     public String getCameraId(){return cameraId;}
     public String getLinkedCameraCode(){return cameraId.isEmpty()?"NOT SET":cameraId;}
     public boolean isCameraOnline(){return cameraOnline;}
+    /** Compatibility value; zoom is controlled by the camera alignment screen now. */
+    public float getZoom(){return 1.0F;}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.putString("CameraId",cameraId);}
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);cameraId=tag.getString("CameraId");cameraOnline=false;}
 }
