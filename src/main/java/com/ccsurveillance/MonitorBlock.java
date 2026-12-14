@@ -23,7 +23,27 @@ public final class MonitorBlock extends BaseEntityBlock {
  public MonitorBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH));}
  @Override public MapCodec<MonitorBlock> codec(){return CODEC;}
  @Override protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block,BlockState> builder){builder.add(FACING);}
- @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());}
+
+ /**
+  * When a monitor is placed beside an existing monitor wall, inherit that
+  * wall's facing so the new block snaps into the same display plane.
+  * Depth-adjacent monitors are ignored; only side-by-side or vertical neighbors
+  * can determine the wall orientation.
+  */
+ @Override public BlockState getStateForPlacement(BlockPlaceContext context){
+  Level level=context.getLevel();
+  BlockPos target=context.getClickedPos();
+  for(Direction side:Direction.values()){
+   BlockState neighbor=level.getBlockState(target.relative(side));
+   if(!(neighbor.getBlock() instanceof MonitorBlock))continue;
+   Direction neighborFacing=neighbor.getValue(FACING);
+   if(side.getAxis()!=neighborFacing.getAxis()){
+    return defaultBlockState().setValue(FACING,neighborFacing);
+   }
+  }
+  return defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());
+ }
+
  @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new ReceiverBlockEntity(pos,state);}
  @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return createTickerHelper(type,ModBlockEntities.MONITOR.get(),ReceiverBlockEntity::serverTick);}
  @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
@@ -31,6 +51,6 @@ public final class MonitorBlock extends BaseEntityBlock {
    ClientScreens.openMonitor(pos,monitor.getLinkedCameraCode(),monitor.isCameraOnline());
   return InteractionResult.sidedSuccess(level.isClientSide);
  }
- // Placement is intentionally never rejected. Invalid wall shapes remain as individual monitors.
+ // Invalid wall shapes remain as individual monitors; no blocks are removed.
  @Override public RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
 }
