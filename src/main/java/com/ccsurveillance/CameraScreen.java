@@ -12,6 +12,6 @@ public final class CameraScreen extends Screen {
  addRenderableWidget(Button.builder(Component.literal("Save camera ID"),b->SurveillanceNetwork.send(new SurveillanceActionPayload(pos,0,idField.getValue(),0))).bounds(l+18,t+84,244,20).build());
  addRenderableWidget(Button.builder(Component.literal(broadcasting?"Stop broadcasting":"Start broadcasting"),b->SurveillanceNetwork.send(new SurveillanceActionPayload(pos,1,"",0))).bounds(l+18,t+112,244,20).build());
  }
- @Override public void render(GuiGraphics g,int mx,int my,float pt){g.fill(0,0,width,height,0xFF10151D);int l=(width-280)/2,t=(height-174)/2;g.fill(l,t,l+280,t+174,0xFF202A37);g.fill(l,t,l+280,t+2,0xFF65B8E8);g.drawCenteredString(font,title,width/2,t+14,0xFFFFFFFF);g.drawString(font,"Unique camera ID",l+18,t+42,0xFFD4DCE8);super.render(g,mx,my,pt);}
+ @Override public void render(GuiGraphics g,int mx,int my,float pt){renderBackground(g,mx,my,pt);int l=(width-280)/2,t=(height-174)/2;g.fill(l,t,l+280,t+174,0xF0202A37);g.fill(l,t,l+280,t+2,0xFF65B8E8);g.drawCenteredString(font,title,width/2,t+14,0xFFFFFFFF);g.drawString(font,"Unique camera ID",l+18,t+42,0xFFD4DCE8);super.render(g,mx,my,pt);}
  @Override public boolean isPauseScreen(){return false;}
 }

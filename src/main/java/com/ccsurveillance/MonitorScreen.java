@@ -13,6 +13,6 @@ public final class MonitorScreen extends Screen {
   addRenderableWidget(Button.builder(Component.literal("Link camera"),b->SurveillanceNetwork.send(new SurveillanceActionPayload(pos,2,idField.getValue(),0))).bounds(l+20,t+94,246,20).build());
   addRenderableWidget(Button.builder(Component.literal("Alignment mode"),b->minecraft.setScreen(new AlignmentScreen(pos,0,0,1))).bounds(l+20,t+122,246,20).build());
  }
- @Override public void render(GuiGraphics g,int mx,int my,float pt){g.fill(0,0,width,height,0xFF10151D);int l=(width-286)/2,t=(height-156)/2;g.fill(l,t,l+286,t+156,0xFF202A37);g.fill(l,t,l+286,t+2,0xFF65B8E8);g.drawCenteredString(font,title,width/2,t+14,0xFFFFFFFF);g.drawCenteredString(font,online?"CAMERA ONLINE":"NO SIGNAL",width/2,t+39,online?0xFF65E68B:0xFFFF7777);g.drawString(font,"Camera ID",l+20,t+53,0xFFD4DCE8);super.render(g,mx,my,pt);}
+ @Override public void render(GuiGraphics g,int mx,int my,float pt){renderBackground(g,mx,my,pt);int l=(width-286)/2,t=(height-156)/2;g.fill(l,t,l+286,t+156,0xF0202A37);g.fill(l,t,l+286,t+2,0xFF65B8E8);g.drawCenteredString(font,title,width/2,t+14,0xFFFFFFFF);g.drawCenteredString(font,online?"CAMERA ONLINE":"NO SIGNAL",width/2,t+39,online?0xFF65E68B:0xFFFF7777);g.drawString(font,"Camera ID",l+20,t+53,0xFFD4DCE8);super.render(g,mx,my,pt);}
  @Override public boolean isPauseScreen(){return false;}
 }
