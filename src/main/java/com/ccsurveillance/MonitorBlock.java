@@ -44,6 +44,26 @@ public final class MonitorBlock extends BaseEntityBlock {
   return defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());
  }
 
+ @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.LivingEntity placer,net.minecraft.world.item.ItemStack stack){
+  super.setPlacedBy(level,pos,state,placer,stack);
+  if(level.isClientSide||!(level.getBlockEntity(pos) instanceof ReceiverBlockEntity placed))return;
+  Direction facing=state.getValue(FACING);
+  // A newly placed tile joins the camera link of the first compatible tile
+  // already in the same display plane. Depth-adjacent monitors are excluded.
+  for(Direction side:Direction.values()){
+   if(side.getAxis()==facing.getAxis())continue;
+   BlockPos neighborPos=pos.relative(side);
+   BlockState neighborState=level.getBlockState(neighborPos);
+   if(!(neighborState.getBlock() instanceof MonitorBlock)||neighborState.getValue(FACING)!=facing)continue;
+   if(level.getBlockEntity(neighborPos) instanceof ReceiverBlockEntity neighbor){
+    String linkedId=neighbor.getCameraId();
+    if(!linkedId.isEmpty()){
+     placed.setCameraId(linkedId);
+     break;
+    }
+   }
+  }
+ }
  @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new ReceiverBlockEntity(pos,state);}
  @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return createTickerHelper(type,ModBlockEntities.MONITOR.get(),ReceiverBlockEntity::serverTick);}
  @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){

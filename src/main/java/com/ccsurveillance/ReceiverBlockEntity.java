@@ -17,10 +17,28 @@ public final class ReceiverBlockEntity extends BlockEntity {
         boolean online=!monitor.cameraId.isEmpty()&&CameraNetwork.find(server,monitor.cameraId)!=null;
         if(online!=monitor.cameraOnline){monitor.cameraOnline=online;monitor.setChanged();level.sendBlockUpdated(pos,state,state,3);}
     }
+    /**
+     * Link every tile in a valid connected monitor wall to the same camera.
+     * Each tile still stores the ID, so the link survives chunk saves/reloads.
+     */
     public boolean setCameraId(String id){
         if(id==null||id.length()>32||(!id.isEmpty()&&!CameraBlockEntity.VALID_ID.matcher(id).matches()))return false;
-        cameraId=id;cameraOnline=level instanceof ServerLevel server&&CameraNetwork.find(server,id)!=null;
-        setChanged();sync();return true;
+        if(level==null||level.isClientSide){
+            setCameraIdLocal(id);
+            return true;
+        }
+        java.util.Set<BlockPos> wall=MonitorLayout.getConnectedWall(level,worldPosition);
+        if(wall.isEmpty())wall=java.util.Collections.singleton(worldPosition);
+        for(BlockPos pos:wall){
+            if(level.getBlockEntity(pos) instanceof ReceiverBlockEntity tile)tile.setCameraIdLocal(id);
+        }
+        return true;
+    }
+    private void setCameraIdLocal(String id){
+        cameraId=id;
+        cameraOnline=level instanceof ServerLevel server&&!id.isEmpty()&&CameraNetwork.find(server,id)!=null;
+        setChanged();
+        sync();
     }
     private void sync(){if(level!=null)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);}
     public String getCameraId(){return cameraId;}
